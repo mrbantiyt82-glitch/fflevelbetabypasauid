@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Access Panel</title>
+    <style>
+        /* CSS styling for a dark, terminal-like appearance */
+        body {
+            font-family: 'Consolas', 'Courier New', monospace; /* Monospace font for tech feel */
+            background-color: #121212;
+            color: #00ff00; /* Neon green text */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1f1f1f;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.7); /* Stronger neon shadow */
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid #39ff14;
+        }
+        h2 {
+            text-align: center;
+            color: #39ff14; /* Bright green */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #39ff14;
+            background-color: #000000;
+            color: #ffffff;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #39ff14;
+            color: #121212;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        button:hover {
+            background-color: #00cc00;
+            box-shadow: 0 0 10px #39ff14;
+        }
+        #output {
+            margin-top: 20px;
+            min-height: 100px;
+            border: 1px solid #39ff14;
+            padding: 15px;
+            background-color: #000000;
+            overflow-y: auto;
+            max-height: 250px;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+        .success {
+            color: #ffeb3b; /* Yellow for success */
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔒 IND BYPASS </h2>
+        <input type="text" id="uidInput" placeholder="Enter Target User ID (UID)">
+        <button onclick="startSimulation()">INJECTE FOR BYPASS PROCESS</button>
+        
+        <div id="output">
+            System output log will appear here...
+        </div>
+        
+        <div id="statusMessage" class="success" style="display: none;">
+            PROCESS COMPLETE
+        </div>
+    </div>
+
+    <script>
+        function startSimulation() {
+            const uid = document.getElementById('uidInput').value;
+            const outputDiv = document.getElementById('output');
+            const statusDiv = document.getElementById('statusMessage');
+            
+            // 1. Input Validation Check (ensures it only runs when UID is entered)
+            if (uid.trim() === "") {
+                outputDiv.innerHTML = "❌ ERROR: Please input a valid UID.";
+                statusDiv.style.display = 'none';
+                return;
+            }
+
+            // Reset Output Area
+            outputDiv.innerHTML = `> [INIT] Target UID Acquired: ${uid}\n`;
+            statusDiv.style.display = 'none';
+
+            // Fake Processing Steps (Simulated Terminal Output)
+            const steps = [
+                "Establishing Secure HTTP Connection...",
+                "Attempting Connection to Server: 104.28.1.189:443",
+                "Verifying Server Encryption Protocol (TLS 1.2)...",
+                "Executing Bypass Algorithm: X-AUTH (Code 55B)...",
+                "Generating Bypassing Proxy IP: 997.12.200.97:8888",
+                "Generating Bypass token",
+                "Bypass token genrated",
+                "Generating Bypaasing server IP: 707.24.980.12.8080",
+                "Checking Bypaas server IP",
+                "Bypass Server IP Granted",
+                "Injecting Custom Data Package for level up setting...",
+                "Injection Complete ✅",
+                "waiting for checking you access token",
+                "Access token to jwt token",
+                "Decoding Jwt ✓",
+                "Decoding successful ✅",
+                "Awaiting Server Response (Timeout: 5s)...",
+                "Verification Token Received and Decrypted...",
+                "Token Validated. Security Layer Breached."
+            ];
+
+            let stepIndex = 0;
+
+            function processStep() {
+                if (stepIndex < steps.length) {
+                    // Add new step
+                    outputDiv.innerHTML += `\n> ${steps[stepIndex]}`;
+                    // Scroll to bottom
+                    outputDiv.scrollTop = outputDiv.scrollHeight; 
+                    stepIndex++;
+                    
+                    // 2. Fixed 4-second delay added here
+                    setTimeout(processStep, 4000); 
+                } else {
+                    // Final Success Message
+                    outputDiv.innerHTML += "\n\n[SUCCESS] ✅ 🟢 BYPASS OPERATION SUCCESSFUL! 🟢";
+                    statusDiv.innerHTML = "SUCCESSFULLY BYPASSED!";
+                    statusDiv.style.display = 'block';
+                    outputDiv.scrollTop = outputDiv.scrollHeight;
+                }
+            }
+
+            // Start Processing
+            processStep();
+        }
+    </script>
+</body>
+</html>
